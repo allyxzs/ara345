@@ -1,0 +1,2 @@
+# Linguagem principal do repositório: Gleam.
+*.gleam linguist-detectable=true linguist-language=Gleam
