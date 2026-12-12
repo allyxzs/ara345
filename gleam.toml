@@ -1,0 +1,4 @@
+name = "ara345"
+version = "1.0.0"
+description = "ARA 345 — Teoria Ergódica em Gleam: o tempo vira média."
+licences = ["MIT"]
