@@ -1,0 +1,22 @@
+#!/bin/sh
+# Lançador do ARA 345 — Teoria Ergódica em Gleam.
+# Usa GLEAM e ERL do ambiente, ou "gleam"/"erl" do PATH.
+# Requer Gleam 1.x e Erlang/OTP; zero dependências Hex.
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$DIR" || exit 1
+GLEAM_BIN="${GLEAM:-gleam}"
+ERL_BIN="${ERL:-erl}"
+if ! command -v "$ERL_BIN" >/dev/null 2>&1; then
+  echo "Erro: erl não encontrado (procurei por \"$ERL_BIN\")." >&2
+  echo "Instale o Erlang/OTP ou aponte a variável ERL para ele." >&2
+  exit 1
+fi
+if [ ! -d build/dev/erlang/ara345/ebin ]; then
+  if ! command -v "$GLEAM_BIN" >/dev/null 2>&1; then
+    echo "Erro: gleam não encontrado (procurei por \"$GLEAM_BIN\")." >&2
+    echo "Instale o Gleam (https://gleam.run/getting-started/installing/) ou aponte a variável GLEAM para ele." >&2
+    exit 1
+  fi
+  "$GLEAM_BIN" build >/dev/null || exit 1
+fi
+exec "$ERL_BIN" -noshell -pa build/dev/erlang/ara345/ebin -eval 'ara345:main().' -extra "$@"
