@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Erlang/OTP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y erlang-nox
+      - name: Instalar o Gleam
+        run: |
+          curl -fsSL -o /tmp/gleam.tar.gz \
+            https://github.com/gleam-lang/gleam/releases/download/v1.19.2/gleam-v1.19.2-x86_64-unknown-linux-musl.tar.gz
+          mkdir -p "$HOME/gleam"
+          tar xzf /tmp/gleam.tar.gz -C "$HOME/gleam" --no-same-owner
+          echo "$HOME/gleam" >> "$GITHUB_PATH"
+      - name: Testes
+        run: |
+          chmod +x bin/ara345
+          make test
+      - name: Build
+        run: make build
+      - name: Versão e demo
+        run: |
+          ./bin/ara345 --version
+          ./bin/ara345 demo
+      - name: grafico.svg determinístico
+        run: |
+          make grafico
+          git diff --exit-code assets/grafico.svg
